@@ -7,12 +7,12 @@
   
   <link rel="stylesheet" href="style.css" />
   
-  <!-- Fonts -->
+  <!-- Fontes FAKEDUSK e Inter via Google Fonts / Fontshare -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Scroll Suave (Lenis), 3D (Three.js) e GSAP -->
+  <!-- Core Libraries -->
   <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -20,184 +20,165 @@
 </head>
 <body>
 
-  <!-- Cursor Personalizado -->
-  <div class="custom-cursor"></div>
+  <!-- Custom Magnetic Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-follower"></div>
 
-  <!-- Background WebGL 3D -->
-  <div class="webgl-container">
-    <canvas id="webgl"></canvas>
+  <!-- Background WebGL Shader Canvas -->
+  <div class="canvas-container">
+    <canvas id="webgl-canvas"></canvas>
   </div>
 
-  <!-- Top Bar -->
+  <!-- Header / Navigation Fixa -->
   <header class="header">
     <a href="#" class="brand">WESLEY GABRIEL</a>
     
-    <div class="status-badge">
-      <span class="dot"></span>
-      <span>AVAILABLE FOR FREELANCE</span>
+    <div class="status-indicator">
+      <span class="pulse"></span>
+      <span>AVAILABLE FOR FREELANCE & FULL-TIME</span>
     </div>
 
-    <nav class="nav">
-      <a href="#works" class="nav-link">WORKS</a>
-      <a href="#about" class="nav-link">ABOUT</a>
-      <a href="#contact" class="nav-link btn-contact">CONTACT</a>
+    <nav class="nav-links">
+      <a href="#works" class="hover-link">WORKS</a>
+      <a href="#about" class="hover-link">ABOUT</a>
+      <a href="#contact" class="btn-pill">LET'S TALK</a>
     </nav>
   </header>
 
-  <main>
-    <!-- Hero Section Gigante -->
-    <section class="hero">
-      <div class="hero-top-info">
-        <span class="location">BASED IN BRASIL</span>
-        <span class="role">CREATIVE DEVELOPER & UI DESIGNER</span>
-      </div>
-
-      <div class="hero-title-wrapper">
-        <h1 class="hero-title">WESLEY</h1>
-        <h1 class="hero-title stroke">GABRIEL</h1>
-      </div>
-
-      <div class="hero-bottom-info">
-        <p class="hero-desc">
-          Desenvolvedor e designer focado em experiências digitais imersivas, animações de alta performance e projetos no GitHub.
-        </p>
-        <div class="mouse-scroll-indicator">
-          <div class="mouse">
-            <div class="wheel"></div>
-          </div>
-          <span>SCROLL DOWN</span>
+  <main id="smooth-wrapper">
+    <div id="smooth-content">
+      
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-top">
+          <span>BASED IN BRAZIL</span>
+          <span>CREATIVE DEVELOPER / UI DESIGNER</span>
         </div>
-      </div>
-    </section>
 
-    <!-- Works / Projetos Grid Tela Cheia -->
-    <section id="works" class="works-section">
-      <div class="section-header">
-        <span class="section-num">/01</span>
-        <h2 class="section-title">SELECTED WORKS</h2>
-      </div>
+        <div class="hero-title-container">
+          <h1 class="hero-title glitch-text">WESLEY</h1>
+          <h1 class="hero-title stroke glitch-text">GABRIEL</h1>
+        </div>
 
-      <div class="works-grid">
-        
-        <!-- Projeto 1: Repositório Principal -->
-        <article class="work-card">
-          <div class="work-image-wrapper">
-            <div class="work-image img-1"></div>
-            <div class="work-overlay">
-              <span class="work-category">GITHUB / PORTFOLIO</span>
+        <div class="hero-bottom">
+          <p class="hero-sub">
+            Desenvolvendo experiências virtuais imersivas, animações 3D interativas e aplicações web de alta performance.
+          </p>
+
+          <div class="mouse-indicator">
+            <div class="mouse-body">
+              <div class="mouse-wheel"></div>
             </div>
-          </div>
-          <div class="work-info">
-            <div class="work-header">
-              <span class="work-num">01</span>
-              <h3 class="work-title">PROJETOS / WESLEYGABRYEL</h3>
-            </div>
-            <a href="https://github.com/WesleyGabryel/Projetos" target="_blank" class="work-link">
-              <span>EXPLORE REPO</span>
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Projeto 2: Efeito Anime Pixel Rain -->
-        <article class="work-card">
-          <div class="work-image-wrapper">
-            <div class="work-image img-2"></div>
-            <div class="work-overlay">
-              <span class="work-category">CANVAS / AUDIO FX</span>
-            </div>
-          </div>
-          <div class="work-info">
-            <div class="work-header">
-              <span class="work-num">02</span>
-              <h3 class="work-title">ANIME PIXEL DISINTEGRATION</h3>
-            </div>
-            <a href="#" class="work-link">
-              <span>LIVE DEMO</span>
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Projeto 3: Nike Concept Store -->
-        <article class="work-card">
-          <div class="work-image-wrapper">
-            <div class="work-image img-3"></div>
-            <div class="work-overlay">
-              <span class="work-category">E-COMMERCE / INTERACTIVE</span>
-            </div>
-          </div>
-          <div class="work-info">
-            <div class="work-header">
-              <span class="work-num">03</span>
-              <h3 class="work-title">NIKE CONCEPT STORE</h3>
-            </div>
-            <a href="#" class="work-link">
-              <span>LIVE DEMO</span>
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about-section">
-      <div class="section-header">
-        <span class="section-num">/02</span>
-        <h2 class="section-title">ABOUT & TECH STACK</h2>
-      </div>
-
-      <div class="about-content">
-        <p class="about-text">
-          Criando interfaces web modernas, focadas em animações fluidas, efeitos 3D interativos e arquitetura limpa. Desenvolvendo soluções de ponta a ponta com foco total na experiência do usuário.
-        </p>
-
-        <div class="skills-wrapper">
-          <div class="skill-group">
-            <h4>DEVELOPMENT</h4>
-            <ul>
-              <li>HTML5 / CSS3 / JavaScript (ES6+)</li>
-              <li>GSAP & ScrollTrigger Animations</li>
-              <li>Three.js / WebGL 3D Shaders</li>
-              <li>Lenis Smooth Scroll Integration</li>
-              <li>Git & GitHub Repositories</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h4>CREATIVE</h4>
-            <ul>
-              <li>UI/UX Motion Design</li>
-              <li>Interactive Canvas Effects</li>
-              <li>Responsive Layouts</li>
-            </ul>
+            <span class="scroll-label">SCROLL TO EXPLORE</span>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Footer Interativo -->
-    <footer id="contact" class="footer">
-      <div class="footer-top">
-        <span class="footer-label">WANT TO START A PROJECT?</span>
-        <a href="mailto:contato@wesleygabriel.com" class="big-contact-btn">
-          <span>LET'S WORK TOGETHER</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-      </div>
+      <!-- Works Section -->
+      <section id="works" class="works">
+        <div class="section-meta">
+          <span class="meta-num">/01</span>
+          <h2 class="meta-title">FEATURED PROJECTS</h2>
+        </div>
 
-      <div class="footer-bottom">
-        <div class="socials">
-          <a href="https://instagram.com" target="_blank">INSTAGRAM</a>
-          <a href="https://linkedin.com" target="_blank">LINKEDIN</a>
-          <a href="https://github.com/WesleyGabryel" target="_blank">GITHUB</a>
+        <div class="projects-list">
+          
+          <!-- Card 1: Repositório Principal -->
+          <article class="project-item">
+            <div class="project-media">
+              <div class="media-inner bg-1"></div>
+              <div class="project-badge">GITHUB REPOSITORY</div>
+            </div>
+            <div class="project-details">
+              <div class="title-group">
+                <span class="p-num">01</span>
+                <h3 class="p-name">WESLEYGABRYEL / PROJETOS</h3>
+              </div>
+              <a href="https://github.com/WesleyGabryel/Projetos" target="_blank" class="p-link">
+                <span>VIEW ON GITHUB</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Efeito Canvas / Audio -->
+          <article class="project-item">
+            <div class="project-media">
+              <div class="media-inner bg-2"></div>
+              <div class="project-badge">CANVAS & AUDIO FX</div>
+            </div>
+            <div class="project-details">
+              <div class="title-group">
+                <span class="p-num">02</span>
+                <h3 class="p-name">ANIME PIXEL DISINTEGRATION</h3>
+              </div>
+              <a href="https://github.com/WesleyGabryel" target="_blank" class="p-link">
+                <span>VIEW DEMO</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </article>
+
         </div>
-        <div class="copyright">
-          <span>&copy; 2026 WESLEY GABRIEL</span>
+      </section>
+
+      <!-- About & Tech Stack -->
+      <section id="about" class="about">
+        <div class="section-meta">
+          <span class="meta-num">/02</span>
+          <h2 class="meta-title">ABOUT & STACK</h2>
         </div>
-      </div>
-    </footer>
+
+        <div class="about-grid">
+          <p class="about-bio">
+            Focado na criação de sites com estética dark mode minimalista, animações sincronizadas ao scroll e shaders interativos. Unindo engenharia de software e design digital para criar soluções memoráveis.
+          </p>
+
+          <div class="stack-columns">
+            <div class="stack-col">
+              <h4>DEVELOPMENT</h4>
+              <ul>
+                <li>JavaScript (ES6+) / TypeScript</li>
+                <li>Three.js / WebGL / GLSL Shaders</li>
+                <li>GSAP / ScrollTrigger / Lenis</li>
+                <li>Git / GitHub / Workflows</li>
+              </ul>
+            </div>
+            <div class="stack-col">
+              <h4>DESIGN & UI</h4>
+              <ul>
+                <li>UI/UX Micro-interactions</li>
+                <li>Motion Design</li>
+                <li>Creative Direction</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer Gigante Estilo David Heckhoff -->
+      <footer id="contact" class="footer">
+        <div class="footer-hero">
+          <span class="footer-tag">HAVE AN IDEA?</span>
+          <a href="mailto:contato@wesleygabriel.com" class="footer-huge-link">
+            <span>LET'S WORK TOGETHER</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="footer-meta">
+          <div class="social-links">
+            <a href="https://github.com/WesleyGabryel" target="_blank">GITHUB</a>
+            <a href="https://linkedin.com" target="_blank">LINKEDIN</a>
+            <a href="https://instagram.com" target="_blank">INSTAGRAM</a>
+          </div>
+          <div class="copy">
+            <span>&copy; 2026 WESLEY GABRIEL</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
   </main>
 
   <script src="script.js"></script>
