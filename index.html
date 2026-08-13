@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wesley Gabriel | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Fontes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Three.js (3D) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- GSAP e ScrollTrigger (Animações Avançadas) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+  <!-- Canvas para o Fundo 3D -->
+  <canvas id="canvas3d"></canvas>
+
+  <!-- Navegação -->
+  <header class="navbar">
+    <div class="logo">WESLEY GABRIEL</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Seção Principal (Hero) -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1 class="reveal-text">Creative Developer</h1>
+      <p class="reveal-text">Transformando conceitos em experiências digitais interativas.</p>
+      <div class="hero-btns reveal-text">
+        <a href="#projetos" class="btn btn-primary">Ver Projetos</a>
+        <a href="#contato" class="btn btn-outline">Fale Conosco</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Projetos -->
+  <section id="projetos" class="section">
+    <h2 class="section-title reveal-title">Meus Projetos</h2>
+    
+    <div class="projects-grid">
+      
+      <!-- Card Projeto 1 -->
+      <div class="project-card">
+        <div class="card-inner">
+          <div class="card-tag">GitHub</div>
+          <h3>Projeto Wesley / Projetos</h3>
+          <p>Meu repositório principal contendo minhas primeiras criações, layouts e informações de desenvolvimento.</p>
+          <div class="card-footer">
+            <a href="https://github.com/WesleyGabriel" target="_blank" class="card-link">Acessar GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Projeto 2 -->
+      <div class="project-card">
+        <div class="card-inner">
+          <div class="card-tag">Web Design</div>
+          <h3>Nike Store Concept</h3>
+          <p>Interface de loja virtual com animações de zoom, carrinho de compras e design responsivo.</p>
+          <div class="card-footer">
+            <a href="#" class="card-link">Ver Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Projeto 3 -->
+      <div class="project-card">
+        <div class="card-inner">
+          <div class="card-tag">Interactive</div>
+          <h3>Anime Pixel Rain</h3>
+          <p>Efeito de desintegração de imagens em pixels animados via Canvas HTML5 e áudio sincronizado.</p>
+          <div class="card-footer">
+            <a href="#" class="card-link">Ver Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Seção Sobre -->
+  <section id="sobre" class="section">
+    <div class="about-container">
+      <h2 class="section-title reveal-title">Sobre Mim</h2>
+      <p class="reveal-text">
+        Desenvolvedor focado em criar interfaces modernas, performáticas e marcantes.
+        Especializado no desenvolvimento de experiências web interativas utilizando tecnologias modernas de front-end e computação gráfica para a web.
+      </p>
+    </div>
+  </section>
+
+  <!-- Rodapé / Contato -->
+  <footer id="contato">
+    <div class="footer-container">
+      <h2>Vamos Conectar?</h2>
+      <div class="social-links">
+        <a href="https://instagram.com" target="_blank" class="social-btn"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a href="https://github.com/WesleyGabriel" target="_blank" class="social-btn"><i class="fa-brands fa-github"></i> GitHub</a>
+      </div>
+      <p class="copyright">&copy; 2026 Wesley Gabriel. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
