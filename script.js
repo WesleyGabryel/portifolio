@@ -1,4 +1,4 @@
-// --- 1. Scroll Suave controlado pela Rodinha do Mouse (Lenis) ---
+// --- 1. Scroll Suave via Lenis ---
 const lenis = new Lenis({
   duration: 1.2,
   easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -11,88 +11,120 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
-// --- 2. Cursor Personalizado que Segue o Mouse ---
-const cursor = document.querySelector('.custom-cursor');
-let mouseX = 0, mouseY = 0;
-let cursorX = 0, cursorY = 0;
+// --- 2. Custom Magnetic Cursor ---
+const dot = document.querySelector('.cursor-dot');
+const follower = document.querySelector('.cursor-follower');
+
+let mouse = { x: 0, y: 0 };
+let pos = { x: 0, y: 0 };
 
 window.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+  
+  dot.style.transform = `translate3d(${mouse.x - 4}px, ${mouse.y - 4}px, 0)`;
 });
 
-function animateCursor() {
-  cursorX += (mouseX - cursorX) * 0.15;
-  cursorY += (mouseY - cursorY) * 0.15;
-  cursor.style.transform = `translate3d(${cursorX - 10}px, ${cursorY - 10}px, 0)`;
-  requestAnimationFrame(animateCursor);
+function loopCursor() {
+  pos.x += (mouse.x - pos.x) * 0.1;
+  pos.y += (mouse.y - pos.y) * 0.1;
+  follower.style.transform = `translate3d(${pos.x - 20}px, ${pos.y - 20}px, 0)`;
+  requestAnimationFrame(loopCursor);
 }
-animateCursor();
+loopCursor();
 
-// --- 3. WebGL / Three.js Esfera Mesh 3D Interativa ---
-const canvas = document.getElementById('webgl');
+// --- 3. WebGL Shader Canvas com Three.js (Distorção Shader 3D) ---
+const canvas = document.getElementById('webgl-canvas');
 const scene = new THREE.Scene();
 
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.z = 2.2;
+camera.position.z = 2;
 
 const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-// Mesh com Geometria Icosaedro e Wireframe
-const geometry = new THREE.IcosahedronGeometry(1.2, 32);
-const material = new THREE.MeshBasicMaterial({
-  color: 0xffffff,
+// Custom Shader Material (Ondas 3D de fundo)
+const vertexShader = `
+  uniform float uTime;
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    vec3 pos = position;
+    pos.z += sin(pos.x * 3.0 + uTime) * 0.15;
+    pos.z += cos(pos.y * 3.0 + uTime) * 0.15;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+  }
+`;
+
+const fragmentShader = `
+  uniform float uTime;
+  varying vec2 vUv;
+  void main() {
+    vec3 color = vec3(0.03, 0.03, 0.03);
+    float grid = sin(vUv.x * 50.0) * sin(vUv.y * 50.0);
+    gl_FragColor = vec4(color + vec3(grid * 0.03), 0.8);
+  }
+`;
+
+const geometry = new THREE.PlaneGeometry(5, 5, 64, 64);
+const material = new THREE.ShaderMaterial({
+  vertexShader: vertexShader,
+  fragmentShader: fragmentShader,
+  uniforms: {
+    uTime: { value: 0 }
+  },
   wireframe: true,
-  transparent: true,
-  opacity: 0.12
+  transparent: true
 });
 
-const mesh = new THREE.Mesh(geometry, material);
-mesh.position.set(0.6, -0.1, 0);
-scene.add(mesh);
+const plane = new THREE.Mesh(geometry, material);
+plane.rotation.x = -0.5;
+scene.add(plane);
 
-// Rotação suave baseada na posição do cursor
-function animate3D() {
-  requestAnimationFrame(animate3D);
+// Animation Loop
+const clock = new THREE.Clock();
 
-  mesh.rotation.x += 0.0015;
-  mesh.rotation.y += 0.0025;
+function animate() {
+  requestAnimationFrame(animate);
+  const elapsedTime = clock.getElapsedTime();
+  material.uniforms.uTime.value = elapsedTime;
 
-  // Interação da esfera com a posição do mouse
-  mesh.rotation.y += (mouseX / window.innerWidth - 0.5) * 0.02;
-  mesh.rotation.x += (mouseY / window.innerHeight - 0.5) * 0.02;
+  plane.rotation.z = elapsedTime * 0.05;
 
   renderer.render(scene, camera);
 }
-animate3D();
+animate();
 
-// Redimensionamento de Tela
+// Resize
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// --- 4. Animações de Scroll com GSAP ---
+// --- 4. Animações GSAP ScrollTrigger ---
 gsap.registerPlugin(ScrollTrigger);
 
-// Hero Reveal
-const tl = gsap.timeline();
-tl.from(".hero-top-info", { opacity: 0, y: -30, duration: 1 })
-  .from(".hero-title", { opacity: 0, y: 120, duration: 1.4, stagger: 0.2, ease: "power4.out" }, "-=0.8")
-  .from(".hero-bottom-info", { opacity: 0, y: 30, duration: 1 }, "-=0.6");
+// Hero Entrance
+gsap.from(".hero-title", {
+  duration: 1.5,
+  y: 120,
+  opacity: 0,
+  stagger: 0.2,
+  ease: "power4.out",
+  delay: 0.2
+});
 
-// Revelação dos Cards de Trabalhos
-gsap.utils.toArray(".work-card").forEach((card) => {
-  gsap.from(card, {
+// Reveal dos Cards
+gsap.utils.toArray(".project-item").forEach((item) => {
+  gsap.from(item, {
     scrollTrigger: {
-      trigger: card,
+      trigger: item,
       start: "top 85%",
     },
+    y: 100,
     opacity: 0,
-    y: 80,
     duration: 1.2,
     ease: "power3.out"
   });
