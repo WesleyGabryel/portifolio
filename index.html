@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Wesley Gabriel — Creative Developer</title>
+  <title>Wesley Gabriel — Desenvolvedor em Formação</title>
   
   <link rel="stylesheet" href="style.css" />
-  
-  <!-- Fontes FAKEDUSK e Inter via Google Fonts / Fontshare -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -20,28 +18,28 @@
 </head>
 <body>
 
-  <!-- Custom Magnetic Cursor -->
-  <div class="cursor-dot"></div>
-  <div class="cursor-follower"></div>
+  <!-- Elemento para Animação de Clique -->
+  <div id="click-effect-container"></div>
 
-  <!-- Background WebGL Shader Canvas -->
+  <!-- Background WebGL 3D -->
   <div class="canvas-container">
     <canvas id="webgl-canvas"></canvas>
   </div>
 
-  <!-- Header / Navigation Fixa -->
+  <!-- Header -->
   <header class="header">
     <a href="#" class="brand">WESLEY GABRIEL</a>
     
     <div class="status-indicator">
       <span class="pulse"></span>
-      <span>AVAILABLE FOR FREELANCE & FULL-TIME</span>
+      <span>DISPONÍVEL / EM BUSCA DE OPORTUNIDADE</span>
     </div>
 
     <nav class="nav-links">
-      <a href="#works" class="hover-link">WORKS</a>
-      <a href="#about" class="hover-link">ABOUT</a>
-      <a href="#contact" class="btn-pill">LET'S TALK</a>
+      <a href="#cv" class="hover-link">CURRÍCULO</a>
+      <a href="#journey" class="hover-link">TRAJETÓRIA</a>
+      <a href="#skills" class="hover-link">HABILIDADES</a>
+      <a href="#contact" class="btn-pill">CONTATO</a>
     </nav>
   </header>
 
@@ -51,117 +49,171 @@
       <!-- Hero Section -->
       <section class="hero">
         <div class="hero-top">
-          <span>BASED IN BRAZIL</span>
-          <span>CREATIVE DEVELOPER / UI DESIGNER</span>
+          <span>BRASIL</span>
+          <span>DESENVOLVEDOR FRONT-END / ESTUDANTE</span>
         </div>
 
         <div class="hero-title-container">
-          <h1 class="hero-title glitch-text">WESLEY</h1>
-          <h1 class="hero-title stroke glitch-text">GABRIEL</h1>
+          <h1 class="hero-title">WESLEY</h1>
+          <h1 class="hero-title stroke">GABRIEL</h1>
         </div>
 
         <div class="hero-bottom">
           <p class="hero-sub">
-            Desenvolvendo experiências virtuais imersivas, animações 3D interativas e aplicações web de alta performance.
+            Estudando programação intensamente todos os dias. Preparando o terreno para ingressar na faculdade e no mercado de tecnologia com foco e determinação.
           </p>
 
           <div class="mouse-indicator">
             <div class="mouse-body">
               <div class="mouse-wheel"></div>
             </div>
-            <span class="scroll-label">SCROLL TO EXPLORE</span>
+            <span class="scroll-label">ROLE PARA VER O CURRÍCULO</span>
           </div>
         </div>
       </section>
 
-      <!-- Works Section -->
-      <section id="works" class="works">
+      <!-- Currículo e Perfil Profissional -->
+      <section id="cv" class="cv-section">
         <div class="section-meta">
           <span class="meta-num">/01</span>
-          <h2 class="meta-title">FEATURED PROJECTS</h2>
+          <h2 class="meta-title">PERFIL PROFISSIONAL & CURRÍCULO</h2>
         </div>
 
-        <div class="projects-list">
-          
-          <!-- Card 1: Repositório Principal -->
-          <article class="project-item">
-            <div class="project-media">
-              <div class="media-inner bg-1"></div>
-              <div class="project-badge">GITHUB REPOSITORY</div>
-            </div>
-            <div class="project-details">
-              <div class="title-group">
-                <span class="p-num">01</span>
-                <h3 class="p-name">WESLEYGABRYEL / PROJETOS</h3>
-              </div>
-              <a href="https://github.com/WesleyGabryel/Projetos" target="_blank" class="p-link">
-                <span>VIEW ON GITHUB</span>
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-            </div>
-          </article>
+        <div class="cv-grid">
+          <div class="cv-block main-info">
+            <span class="badge">OBJETIVO</span>
+            <h3>Estágio / Junior em Desenvolvimento Web</h3>
+            <p>
+              Em ritmo acelerado de estudos diários em Front-End, focando em JavaScript moderno, lógica de programação, estrutura de dados e interfaces web interativas. Buscando a primeira oportunidade no mercado e o ingresso na faculdade de Ciência da Computação / Análise e Desenvolvimento de Sistemas.
+            </p>
+          </div>
 
-          <!-- Card 2: Efeito Canvas / Audio -->
-          <article class="project-item">
-            <div class="project-media">
-              <div class="media-inner bg-2"></div>
-              <div class="project-badge">CANVAS & AUDIO FX</div>
+          <div class="cv-block side-info">
+            <div class="cv-item">
+              <h4>Foco Atual</h4>
+              <p>Desenvolvimento Web, Animações Interativas e Projetos Práticos.</p>
             </div>
-            <div class="project-details">
-              <div class="title-group">
-                <span class="p-num">02</span>
-                <h3 class="p-name">ANIME PIXEL DISINTEGRATION</h3>
-              </div>
-              <a href="https://github.com/WesleyGabryel" target="_blank" class="p-link">
-                <span>VIEW DEMO</span>
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
+            <div class="cv-item">
+              <h4>Dedicação</h4>
+              <p>Estudos diários focados em projetos reais e resolução de problemas.</p>
             </div>
-          </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trajetória de Estudos (2 Meses Intensivos) -->
+      <section id="journey" class="journey-section">
+        <div class="section-meta">
+          <span class="meta-num">/02</span>
+          <h2 class="meta-title">EVOLUÇÃO DOS ESTUDOS</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="time-tag">MÊS 01</div>
+            <div class="time-content">
+              <h3>Fundamentos da Web</h3>
+              <p>Domínio das estruturas essenciais com HTML5 semântico e CSS3 moderno (Flexbox, CSS Grid, responsividade para telas e conceitos de UX/UI minimalista).</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="time-tag">MÊS 02</div>
+            <div class="time-content">
+              <h3>Lógica e Programação Dinâmica</h3>
+              <p>Aprofundamento em JavaScript (ES6+), manipulação avançada de DOM, consumo de bibliotecas visuais (Three.js, GSAP) e noções de controle de versão com Git e GitHub.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="time-tag">PRÓXIMO PASSO</div>
+            <div class="time-content">
+              <h3>Faculdade & Mercado de Trabalho</h3>
+              <p>Ingresso no ensino superior na área de tecnologia e atuação prática em projetos de desenvolvimento Web em equipes de alto desempenho.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Habilidades e Competências -->
+      <section id="skills" class="skills-section">
+        <div class="section-meta">
+          <span class="meta-num">/03</span>
+          <h2 class="meta-title">CONHECIMENTOS TÉCNICOS</h2>
+        </div>
+
+        <div class="cards-grid">
+          
+          <div class="interactive-card">
+            <div class="card-content">
+              <span class="card-num">01</span>
+              <i class="fa-brands fa-js card-icon"></i>
+              <h3>JavaScript (ES6+)</h3>
+              <p>Manipulação do DOM, funções, arrays, objetos, métodos assíncronos e lógica de programação voltada para a criação de interações no navegador.</p>
+            </div>
+          </div>
+
+          <div class="interactive-card">
+            <div class="card-content">
+              <span class="card-num">02</span>
+              <i class="fa-brands fa-html5 card-icon"></i>
+              <h3>HTML5 & CSS3</h3>
+              <p>Criação de estruturas acessíveis, layouts responsivos, animações em CSS e estilização em dark mode com apelo visual moderno.</p>
+            </div>
+          </div>
+
+          <div class="interactive-card">
+            <div class="card-content">
+              <span class="card-num">03</span>
+              <i class="fa-brands fa-git-alt card-icon"></i>
+              <h3>Git & GitHub</h3>
+              <p>Gerenciamento de repositórios, commits organizados, controle de versões e publicação de projetos na nuvem.</p>
+            </div>
+          </div>
 
         </div>
       </section>
 
-      <!-- About & Tech Stack -->
-      <section id="about" class="about">
+      <!-- Seção Sobre -->
+      <section class="about">
         <div class="section-meta">
-          <span class="meta-num">/02</span>
-          <h2 class="meta-title">ABOUT & STACK</h2>
+          <span class="meta-num">/04</span>
+          <h2 class="meta-title">SOBRE O DESENVOLVEDOR</h2>
         </div>
 
         <div class="about-grid">
           <p class="about-bio">
-            Focado na criação de sites com estética dark mode minimalista, animações sincronizadas ao scroll e shaders interativos. Unindo engenharia de software e design digital para criar soluções memoráveis.
+            Estudante focado e autodidata. O objetivo principal é evoluir constantemente, dominar novas tecnologias e construir uma carreira sólida na área da tecnologia.
           </p>
 
           <div class="stack-columns">
             <div class="stack-col">
-              <h4>DEVELOPMENT</h4>
+              <h4>SOFT SKILLS</h4>
               <ul>
-                <li>JavaScript (ES6+) / TypeScript</li>
-                <li>Three.js / WebGL / GLSL Shaders</li>
-                <li>GSAP / ScrollTrigger / Lenis</li>
-                <li>Git / GitHub / Workflows</li>
+                <li>Resolução de Problemas</li>
+                <li>Aprendizado Rápido</li>
+                <li>Dedicação Contínua</li>
+                <li>Foco em Resultados</li>
               </ul>
             </div>
             <div class="stack-col">
-              <h4>DESIGN & UI</h4>
+              <h4>METAS</h4>
               <ul>
-                <li>UI/UX Micro-interactions</li>
-                <li>Motion Design</li>
-                <li>Creative Direction</li>
+                <li>Ingressar na Faculdade</li>
+                <li>Conseguir Oportunidade Júnior</li>
+                <li>Evoluir para Full-Stack</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Footer Gigante Estilo David Heckhoff -->
+      <!-- Footer -->
       <footer id="contact" class="footer">
         <div class="footer-hero">
-          <span class="footer-tag">HAVE AN IDEA?</span>
-          <a href="mailto:contato@wesleygabriel.com" class="footer-huge-link">
-            <span>LET'S WORK TOGETHER</span>
+          <span class="footer-tag">ENTRE EM CONTATO</span>
+          <a href="https://github.com/WesleyGabryel" target="_blank" class="footer-huge-link">
+            <span>VER MEU GITHUB</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
@@ -170,10 +222,9 @@
           <div class="social-links">
             <a href="https://github.com/WesleyGabryel" target="_blank">GITHUB</a>
             <a href="https://linkedin.com" target="_blank">LINKEDIN</a>
-            <a href="https://instagram.com" target="_blank">INSTAGRAM</a>
           </div>
           <div class="copy">
-            <span>&copy; 2026 WESLEY GABRIEL</span>
+            <span>&copy; WESLEY GABRIEL</span>
           </div>
         </div>
       </footer>
