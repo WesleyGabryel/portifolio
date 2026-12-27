@@ -495,3 +495,28 @@ html, body {
   .hero { padding: 120px 20px 40px; }
   .cv-section, .journey-section, .skills-section, .about, .footer { padding: 80px 20px; }
 }
+/* Layout responsivo: evita cortes em celulares e melhora o uso por teclado. */
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+:focus-visible { outline: 2px solid #78d8ff; outline-offset: 5px; }
+@media (max-width: 900px) {
+  .header { gap: 16px; flex-wrap: wrap; background: rgba(5,5,5,.92); mix-blend-mode: normal; }
+  .nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+  .nav-links a { font-size: .78rem; }
+  .hero-title { font-size: clamp(3.2rem, 13vw, 7rem); overflow-wrap: anywhere; }
+  .cv-block, .interactive-card, .timeline-item { padding: 24px; }
+  .stack-columns { grid-template-columns: 1fr; gap: 28px; }
+  .footer-meta { flex-wrap: wrap; gap: 20px; }
+}
+@media (max-width: 480px) {
+  .header { padding: 12px 16px; }
+  .brand { font-size: .9rem; letter-spacing: 1px; }
+  .nav-links { justify-content: flex-start; gap: 8px 14px; }
+  .hero { padding-top: 160px; }
+  .hero-sub, .about-bio { font-size: 1rem; }
+  .footer-huge-link { overflow-wrap: anywhere; gap: 12px; }
+  .social-links { flex-wrap: wrap; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
