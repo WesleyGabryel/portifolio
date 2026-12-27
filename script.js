@@ -13,6 +13,7 @@ requestAnimationFrame(raf);
 
 // 2. Animação de Clique (Efeito Ripple Visual)
 window.addEventListener('click', (e) => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || e.target.closest('a, button')) return;
   const ripple = document.createElement('div');
   ripple.className = 'click-ripple';
   ripple.style.left = `${e.clientX}px`;
@@ -37,7 +38,7 @@ camera.position.z = 2.5;
 
 const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
 const vertexShader = `
   uniform float uTime;
@@ -114,3 +115,45 @@ gsap.utils.toArray(".timeline-item, .interactive-card, .cv-block").forEach((el) 
     ease: "power3.out"
   });
 });
+
+// Cinematic UI: barra de progresso, header adaptativo e microinterações leves.
+(() => {
+  const progress = document.querySelector('.scroll-progress');
+  const header = document.querySelector('.header');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let scheduled = false;
+  function updateScrollUI() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + '%';
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 32);
+    scheduled = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!scheduled) { scheduled = true; requestAnimationFrame(updateScrollUI); }
+  }, { passive: true });
+  window.addEventListener('resize', updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  // Parallax discreto, somente com mouse preciso e movimento permitido.
+  if (!reduceMotion.matches && window.matchMedia('(pointer: fine)').matches) {
+    const title = document.querySelector('.hero-title-container');
+    const hero = document.querySelector('.hero');
+    if (title && hero) {
+      hero.addEventListener('pointermove', (event) => {
+        const bounds = hero.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - .5;
+        const y = (event.clientY - bounds.top) / bounds.height - .5;
+        title.style.transform = 'translate3d(' + (x * 10).toFixed(1) + 'px,' + (y * 8).toFixed(1) + 'px,0)';
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => { title.style.transform = ''; });
+    }
+  }
+
+  // Evita imagens quebradas no layout caso um arquivo seja removido.
+  document.querySelectorAll('.photos-gallery img').forEach(img => {
+    img.addEventListener('error', () => {
+      img.closest('figure')?.classList.add('photo-unavailable');
+      img.alt = 'Fotografia temporariamente indisponível';
+    });
+  });
+})();
