@@ -21,6 +21,8 @@
 
   <!-- Elemento para Animação de Clique -->
   <div id="click-effect-container"></div>
+  <div class="cinema-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- Background WebGL 3D -->
   <div class="canvas-container">
@@ -38,6 +40,8 @@
 
     <nav class="nav-links" aria-label="Navegação principal">
       <a href="#projects" class="hover-link">PROJETOS</a>
+    <nav class="nav-links">
+      <a href="#photos" class="hover-link">FOTOS</a>
       <a href="#cv" class="hover-link">CURRÍCULO</a>
       <a href="#journey" class="hover-link">TRAJETÓRIA</a>
       <a href="#skills" class="hover-link">HABILIDADES</a>
@@ -51,15 +55,17 @@
       <!-- Hero Section -->
       <section class="hero" id="inicio">
         <div class="hero-top">
-          <span>BRASIL</span>
+          <span>ARIQUEMES · BRASIL</span>
           <span>DESENVOLVEDOR FRONT-END / ESTUDANTE</span>
         </div>
 
         <div class="hero-title-container">
+          <span class="hero-kicker"><span class="kicker-line"></span> PORTFÓLIO / 2026</span>
           <h1 class="hero-title">WESLEY</h1>
           <h1 class="hero-title stroke">GABRIEL</h1>
         </div>
 
+        <div class="hero-actions"><a class="hero-cta" href="#photos">EXPLORAR PORTFÓLIO <span aria-hidden="true">↗</span></a><a class="hero-ghost" href="#contact">ENTRAR EM CONTATO</a></div>
         <div class="hero-bottom">
           <p class="hero-sub">
             Estudando programação intensamente todos os dias. Preparando o terreno para ingressar na faculdade e no mercado de tecnologia com foco e determinação.
@@ -70,7 +76,7 @@
             <div class="mouse-body">
               <div class="mouse-wheel"></div>
             </div>
-            <span class="scroll-label">ROLE PARA VER O CURRÍCULO</span>
+            <span class="scroll-label">DESCUBRA MEU TRABALHO</span>
           </div>
         </div>
       </section>
@@ -83,6 +89,12 @@
           <a class="project-card" href="https://github.com/WesleyGabryel/curriculo" target="_blank" rel="noopener noreferrer"><div class="project-card-top"><span>01 / APLICAÇÃO WEB</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></div><div class="project-art project-art-store"><span>PRONTO<br>DIGITAL<span class="project-art-dot">.</span></span></div><h3>Loja de produtos digitais</h3><p>Experiência de criação e compra de produtos digitais, com prévias e geração de documentos.</p><span class="project-tags">PYTHON · WEB · UX</span></a>
           <a class="project-card" href="https://github.com/WesleyGabryel/portifolio" target="_blank" rel="noopener noreferrer"><div class="project-card-top"><span>02 / FRONT-END</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></div><div class="project-art project-art-portfolio"><span>WEB<br>EXPERIENCE<span class="project-art-dot">.</span></span></div><h3>Portfólio interativo</h3><p>Interface com identidade visual própria, animações, layout responsivo e experiências 3D.</p><span class="project-tags">HTML · CSS · JAVASCRIPT</span></a>
           <a class="project-card" href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer"><div class="project-card-top"><span>03 / EXPLORAR</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></div><div class="project-art project-art-github"><i class="fa-brands fa-github" aria-hidden="true"></i></div><h3>Mais projetos no GitHub</h3><p>Repositórios, estudos e experimentos que mostram minha evolução como desenvolvedor.</p><span class="project-tags">CÓDIGO · EVOLUÇÃO · PRÁTICA</span></a>
+      <!-- Fotografias pessoais enviadas pelo proprietário -->
+      <section id="photos" class="photos-section" aria-labelledby="photos-title">
+        <div class="section-meta"><span class="meta-num">/01</span><h2 class="meta-title" id="photos-title">PRAZER, WESLEY</h2></div>
+        <div class="photos-layout">
+          <div class="photos-copy"><span class="photos-eyebrow">PESSOA POR TRÁS DO CÓDIGO</span><h2>Ideias que saem da tela e viram projetos.</h2><p>Gosto de transformar aprendizado em experiências digitais. Aqui você conhece um pouco de quem está construindo esses projetos.</p><a href="#cv" class="photos-link">CONHEÇA MINHA TRAJETÓRIA <span aria-hidden="true">↗</span></a></div>
+          <div class="photos-gallery"><figure class="photos-main"><img src="2.webp" alt="Retrato pessoal de Wesley" loading="eager" decoding="async"></figure><figure class="photos-secondary"><img src="3.webp" alt="Outra fotografia pessoal de Wesley" loading="lazy" decoding="async"></figure></div>
         </div>
       </section>
 
