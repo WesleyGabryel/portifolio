@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#080c12"/>
+  <meta name="description" content="Portfólio de Wesley Gabriel: desenvolvimento web, experiências digitais e trajetória em tecnologia."/>
   <title>Wesley Gabriel — Desenvolvedor em Formação</title>
   
   <link rel="stylesheet" href="style.css" />
@@ -20,6 +22,8 @@
 
   <!-- Elemento para Animação de Clique -->
   <div id="click-effect-container"></div>
+  <div class="cinema-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- Background WebGL 3D -->
   <div class="canvas-container">
@@ -50,15 +54,17 @@
       <!-- Hero Section -->
       <section class="hero">
         <div class="hero-top">
-          <span>BRASIL</span>
+          <span>ARIQUEMES · BRASIL</span>
           <span>DESENVOLVEDOR FRONT-END / ESTUDANTE</span>
         </div>
 
         <div class="hero-title-container">
+          <span class="hero-kicker"><span class="kicker-line"></span> PORTFÓLIO / 2026</span>
           <h1 class="hero-title">WESLEY</h1>
           <h1 class="hero-title stroke">GABRIEL</h1>
         </div>
 
+        <div class="hero-actions"><a class="hero-cta" href="#photos">EXPLORAR PORTFÓLIO <span aria-hidden="true">↗</span></a><a class="hero-ghost" href="#contact">ENTRAR EM CONTATO</a></div>
         <div class="hero-bottom">
           <p class="hero-sub">
             Estudando programação intensamente todos os dias. Preparando o terreno para ingressar na faculdade e no mercado de tecnologia com foco e determinação.
@@ -68,7 +74,7 @@
             <div class="mouse-body">
               <div class="mouse-wheel"></div>
             </div>
-            <span class="scroll-label">ROLE PARA VER O CURRÍCULO</span>
+            <span class="scroll-label">DESCUBRA MEU TRABALHO</span>
           </div>
         </div>
       </section>
@@ -76,7 +82,7 @@
 
       <!-- Fotografias pessoais enviadas pelo proprietário -->
       <section id="photos" class="photos-section" aria-labelledby="photos-title">
-        <div class="section-meta"><span class="meta-num">/00</span><h2 class="meta-title" id="photos-title">PRAZER, WESLEY</h2></div>
+        <div class="section-meta"><span class="meta-num">/01</span><h2 class="meta-title" id="photos-title">PRAZER, WESLEY</h2></div>
         <div class="photos-layout">
           <div class="photos-copy"><span class="photos-eyebrow">PESSOA POR TRÁS DO CÓDIGO</span><h2>Ideias que saem da tela e viram projetos.</h2><p>Gosto de transformar aprendizado em experiências digitais. Aqui você conhece um pouco de quem está construindo esses projetos.</p><a href="#cv" class="photos-link">CONHEÇA MINHA TRAJETÓRIA <span aria-hidden="true">↗</span></a></div>
           <div class="photos-gallery"><figure class="photos-main"><img src="2.webp" alt="Retrato pessoal de Wesley" loading="eager" decoding="async"></figure><figure class="photos-secondary"><img src="3.webp" alt="Outra fotografia pessoal de Wesley" loading="lazy" decoding="async"></figure></div>
@@ -86,7 +92,7 @@
       <!-- Currículo e Perfil Profissional -->
       <section id="cv" class="cv-section">
         <div class="section-meta">
-          <span class="meta-num">/01</span>
+          <span class="meta-num">/02</span>
           <h2 class="meta-title">PERFIL PROFISSIONAL & CURRÍCULO</h2>
         </div>
 
@@ -115,7 +121,7 @@
       <!-- Trajetória de Estudos (2 Meses Intensivos) -->
       <section id="journey" class="journey-section">
         <div class="section-meta">
-          <span class="meta-num">/02</span>
+          <span class="meta-num">/03</span>
           <h2 class="meta-title">EVOLUÇÃO DOS ESTUDOS</h2>
         </div>
 
@@ -149,7 +155,7 @@
       <!-- Habilidades e Competências -->
       <section id="skills" class="skills-section">
         <div class="section-meta">
-          <span class="meta-num">/03</span>
+          <span class="meta-num">/04</span>
           <h2 class="meta-title">CONHECIMENTOS TÉCNICOS</h2>
         </div>
 
@@ -188,7 +194,7 @@
       <!-- Seção Sobre -->
       <section class="about">
         <div class="section-meta">
-          <span class="meta-num">/04</span>
+          <span class="meta-num">/05</span>
           <h2 class="meta-title">SOBRE O DESENVOLVEDOR</h2>
         </div>
 
@@ -223,7 +229,7 @@
       <footer id="contact" class="footer">
         <div class="footer-hero">
           <span class="footer-tag">ENTRE EM CONTATO</span>
-          <a href="https://github.com/WesleyGabryel" target="_blank" class="footer-huge-link">
+          <a href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer" class="footer-huge-link">
             <span>VER MEU GITHUB</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
@@ -232,7 +238,7 @@
         <div class="footer-meta">
           <div class="social-links">
             <a href="https://github.com/WesleyGabryel" target="_blank">GITHUB</a>
-            <a href="https://linkedin.com" target="_blank">LINKEDIN</a>
+            <a href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer">PROJETOS NO GITHUB</a>
           </div>
           <div class="copy">
             <span>&copy; WESLEY GABRIEL</span>
