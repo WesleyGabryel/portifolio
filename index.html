@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Portfólio de Wesley Gabriel: desenvolvimento web, projetos práticos, interfaces interativas e contato profissional.">
   <title>Wesley Gabriel — Desenvolvedor em Formação</title>
   
   <link rel="stylesheet" href="style.css" />
@@ -28,14 +29,15 @@
 
   <!-- Header -->
   <header class="header">
-    <a href="#" class="brand">WESLEY GABRIEL</a>
+    <a href="#inicio" class="brand">WESLEY GABRIEL</a>
     
     <div class="status-indicator">
       <span class="pulse"></span>
       <span>DISPONÍVEL / EM BUSCA DE OPORTUNIDADE</span>
     </div>
 
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#projects" class="hover-link">PROJETOS</a>
       <a href="#cv" class="hover-link">CURRÍCULO</a>
       <a href="#journey" class="hover-link">TRAJETÓRIA</a>
       <a href="#skills" class="hover-link">HABILIDADES</a>
@@ -47,7 +49,7 @@
     <div id="smooth-content">
       
       <!-- Hero Section -->
-      <section class="hero">
+      <section class="hero" id="inicio">
         <div class="hero-top">
           <span>BRASIL</span>
           <span>DESENVOLVEDOR FRONT-END / ESTUDANTE</span>
@@ -63,6 +65,7 @@
             Estudando programação intensamente todos os dias. Preparando o terreno para ingressar na faculdade e no mercado de tecnologia com foco e determinação.
           </p>
 
+          <div class="hero-actions"><a class="action-primary" href="#projects">EXPLORAR PROJETOS <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a><a class="action-secondary" href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer">MEU GITHUB <i class="fa-brands fa-github" aria-hidden="true"></i></a></div>
           <div class="mouse-indicator">
             <div class="mouse-body">
               <div class="mouse-wheel"></div>
@@ -72,10 +75,21 @@
         </div>
       </section>
 
+
+      <section id="projects" class="projects-section" aria-labelledby="projects-heading">
+        <div class="section-meta"><span class="meta-num">/01</span><h2 class="meta-title" id="projects-heading">PROJETOS EM DESTAQUE</h2></div>
+        <p class="projects-intro">Projetos práticos que desenvolvo para aprender, experimentar interfaces e resolver problemas reais.</p>
+        <div class="projects-grid">
+          <a class="project-card" href="https://github.com/WesleyGabryel/curriculo" target="_blank" rel="noopener noreferrer"><div class="project-card-top"><span>01 / APLICAÇÃO WEB</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></div><div class="project-art project-art-store"><span>PRONTO<br>DIGITAL<span class="project-art-dot">.</span></span></div><h3>Loja de produtos digitais</h3><p>Experiência de criação e compra de produtos digitais, com prévias e geração de documentos.</p><span class="project-tags">PYTHON · WEB · UX</span></a>
+          <a class="project-card" href="https://github.com/WesleyGabryel/portifolio" target="_blank" rel="noopener noreferrer"><div class="project-card-top"><span>02 / FRONT-END</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></div><div class="project-art project-art-portfolio"><span>WEB<br>EXPERIENCE<span class="project-art-dot">.</span></span></div><h3>Portfólio interativo</h3><p>Interface com identidade visual própria, animações, layout responsivo e experiências 3D.</p><span class="project-tags">HTML · CSS · JAVASCRIPT</span></a>
+          <a class="project-card" href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer"><div class="project-card-top"><span>03 / EXPLORAR</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></div><div class="project-art project-art-github"><i class="fa-brands fa-github" aria-hidden="true"></i></div><h3>Mais projetos no GitHub</h3><p>Repositórios, estudos e experimentos que mostram minha evolução como desenvolvedor.</p><span class="project-tags">CÓDIGO · EVOLUÇÃO · PRÁTICA</span></a>
+        </div>
+      </section>
+
       <!-- Currículo e Perfil Profissional -->
       <section id="cv" class="cv-section">
         <div class="section-meta">
-          <span class="meta-num">/01</span>
+          <span class="meta-num">/02</span>
           <h2 class="meta-title">PERFIL PROFISSIONAL & CURRÍCULO</h2>
         </div>
 
@@ -104,7 +118,7 @@
       <!-- Trajetória de Estudos (2 Meses Intensivos) -->
       <section id="journey" class="journey-section">
         <div class="section-meta">
-          <span class="meta-num">/02</span>
+          <span class="meta-num">/03</span>
           <h2 class="meta-title">EVOLUÇÃO DOS ESTUDOS</h2>
         </div>
 
@@ -138,7 +152,7 @@
       <!-- Habilidades e Competências -->
       <section id="skills" class="skills-section">
         <div class="section-meta">
-          <span class="meta-num">/03</span>
+          <span class="meta-num">/04</span>
           <h2 class="meta-title">CONHECIMENTOS TÉCNICOS</h2>
         </div>
 
@@ -177,7 +191,7 @@
       <!-- Seção Sobre -->
       <section class="about">
         <div class="section-meta">
-          <span class="meta-num">/04</span>
+          <span class="meta-num">/05</span>
           <h2 class="meta-title">SOBRE O DESENVOLVEDOR</h2>
         </div>
 
@@ -212,7 +226,7 @@
       <footer id="contact" class="footer">
         <div class="footer-hero">
           <span class="footer-tag">ENTRE EM CONTATO</span>
-          <a href="https://github.com/WesleyGabryel" target="_blank" class="footer-huge-link">
+          <a href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer" class="footer-huge-link">
             <span>VER MEU GITHUB</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
@@ -220,8 +234,8 @@
 
         <div class="footer-meta">
           <div class="social-links">
-            <a href="https://github.com/WesleyGabryel" target="_blank">GITHUB</a>
-            <a href="https://linkedin.com" target="_blank">LINKEDIN</a>
+            <a href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer">GITHUB</a>
+            <a href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer">VER REPOSITÓRIOS</a>
           </div>
           <div class="copy">
             <span>&copy; WESLEY GABRIEL</span>
