@@ -520,3 +520,22 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Apresentação fotográfica: fotos locais do repositório */
+.photos-section {position:relative;z-index:1;padding:100px 60px 120px;scroll-margin-top:100px}
+.photos-layout {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(28px,6vw,90px)}
+.photos-copy {max-width:510px}
+.photos-eyebrow {display:block;color:#9ff7c2;font-size:.74rem;font-weight:700;letter-spacing:.2em;margin-bottom:24px}
+.photos-copy h2 {font-size:clamp(2.3rem,5vw,5rem);line-height:1.03;letter-spacing:-.06em;margin-bottom:25px}
+.photos-copy p {color:#b1b9b5;line-height:1.8;font-size:1.05rem;margin-bottom:28px}
+.photos-link {color:#a5ffca;text-decoration:none;font-weight:700;font-size:.8rem;letter-spacing:.1em;border-bottom:1px solid #a5ffca;padding-bottom:10px;display:inline-flex;gap:12px}
+.photos-gallery {display:grid;grid-template-columns:1.3fr .75fr;gap:14px;align-items:end}
+.photos-gallery figure {margin:0;overflow:hidden;border-radius:20px;background:#111b17;border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 65px rgba(0,0,0,.28)}
+.photos-gallery img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;transition:transform .45s ease}
+.photos-gallery figure:hover img {transform:scale(1.035)}
+.photos-main {height:clamp(350px,43vw,580px)}
+.photos-secondary {height:clamp(240px,29vw,380px);margin-bottom:25px!important}
+@media(max-width:900px) {.photos-section {padding:85px 20px}.photos-layout {grid-template-columns:1fr}.photos-copy {max-width:640px}.photos-gallery {max-width:720px}}
+@media(max-width:520px) {.photos-gallery {gap:9px;grid-template-columns:1.25fr .8fr}.photos-main {height:360px}.photos-secondary {height:245px;margin-bottom:15px!important}.photos-gallery figure {border-radius:12px}.photos-copy h2 {font-size:clamp(2.2rem,10vw,3.5rem)}}
+@media(prefers-reduced-motion:reduce) {.photos-gallery img {transition:none}.photos-gallery figure:hover img {transform:none}}
