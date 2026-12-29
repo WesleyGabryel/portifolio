@@ -1,6 +1,6 @@
 # Wesley Gabriel · Portfólio
 
-Portfólio pessoal de um desenvolvedor front-end em formação, com projetos, trajetória profissional e tecnologias.
+Portfólio pessoal de um desenvolvedor front-end em formação, com projetos, processo de desenvolvimento e trajetória.
 
 [![Verificações](https://github.com/WesleyGabryel/portifolio/actions/workflows/checks.yml/badge.svg)](https://github.com/WesleyGabryel/portifolio/actions/workflows/checks.yml)
 
@@ -12,20 +12,21 @@ python3 -m http.server 8080
 
 Abra http://localhost:8080.
 
-## Design e movimento
+## Experiência
 
-- HTML semântico, CSS Grid/Flexbox responsivo, JavaScript nativo.
-- Paleta grafite, verde-lima e tons neutros; fotografias pessoais já presentes no repositório.
-- Barra de progresso, profundidade visual e revelação de elementos sincronizadas com a posição de rolagem. Os efeitos funcionam com roda do mouse, toque e teclado.
-- Sem WebGL contínuo, temporizadores de animação, efeitos de clique ou rastreamento do ponteiro. Sem dependências de CDN.
-- Respeita a preferência do sistema por movimento reduzido; o conteúdo permanece utilizável sem JavaScript.
-- As imagens conceituais dos projetos são ilustrações, não capturas de tela.
+- Abertura cinematográfica com fotografia profissional editada por IA a partir de fotografia pessoal.
+- Galeria horizontal de projetos controlada pela posição vertical da rolagem.
+- Processo de desenvolvimento visualizado em camadas 3D de CSS.
+- Narrativa bidirecional: subir reverte as transformações, descer avança.
+- HTML semântico, CSS responsivo e JavaScript sem dependências externas.
+- Sem autoplay, efeitos de ponteiro, interceptação da roda do mouse ou loop de renderização contínuo.
+- Respeita movimento reduzido; sem JavaScript, os projetos e etapas aparecem como conteúdo convencional.
+- Os mockups de Estudos e Produtos Digitais são ilustrações conceituais, não capturas de tela. A imagem de embarcação é do repositório EFOMM.
 
-## Qualidade
+## Verificações
 
-Execute `python3 tools/verify_project.py` para checar as referências locais e a sintaxe JavaScript. As verificações também rodam no GitHub Actions.
+```bash
+python3 tools/verify_project.py
+```
 
-## Links
-
-- [Perfil no GitHub](https://github.com/WesleyGabryel)
-- [Portfólio publicado](https://portifolio-roan-xi-60.vercel.app)
+[Site publicado](https://portifolio-roan-xi-60.vercel.app) · [GitHub](https://github.com/WesleyGabryel)
