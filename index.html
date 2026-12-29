@@ -1,263 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Portfólio de Wesley Gabriel: desenvolvimento web, projetos práticos, interfaces interativas e contato profissional.">
-  <title>Wesley Gabriel — Desenvolvedor em Formação</title>
-  
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- Core Libraries -->
-  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111210">
+  <meta name="description" content="Wesley Gabriel — desenvolvedor front-end em formação. Conheça meus projetos, trajetória e tecnologias.">
+  <title>Wesley Gabriel — Portfólio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-  <!-- Elemento para Animação de Clique -->
-  <div id="click-effect-container"></div>
-  <div class="cinema-grain" aria-hidden="true"></div>
-  <div class="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Background WebGL 3D -->
-  <div class="canvas-container">
-    <canvas id="webgl-canvas"></canvas>
-  </div>
-
-  <!-- Header -->
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
   <header class="header">
-    <a href="#inicio" class="brand">WESLEY GABRIEL</a>
-    
-    <div class="status-indicator">
-      <span class="pulse"></span>
-      <span>DISPONÍVEL / EM BUSCA DE OPORTUNIDADE</span>
-    </div>
-
-    <nav class="nav-links" aria-label="Navegação principal">
-      <a href="#projects" class="hover-link">PROJETOS</a>
-    <nav class="nav-links">
-      <a href="#photos" class="hover-link">FOTOS</a>
-      <a href="#cv" class="hover-link">CURRÍCULO</a>
-      <a href="#journey" class="hover-link">TRAJETÓRIA</a>
-      <a href="#skills" class="hover-link">HABILIDADES</a>
-      <a href="#contact" class="btn-pill">CONTATO</a>
+    <a href="#inicio" class="brand" aria-label="Wesley Gabriel, início"><span class="brand-mark">W<span>G</span></span><span>Wesley<br>Gabriel</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#projects">Projetos</a><a href="#photos">Sobre</a><a href="#skills">Habilidades</a><a href="#journey">Trajetória</a>
     </nav>
+    <a class="header-contact" href="#contact">Contato <span aria-hidden="true">↗</span></a>
   </header>
-
-  <main id="smooth-wrapper">
-    <div id="smooth-content">
-      
-      <!-- Hero Section -->
-      <section class="hero" id="inicio">
-        <div class="hero-top">
-          <span>ARIQUEMES · BRASIL</span>
-          <span>DESENVOLVEDOR FRONT-END / ESTUDANTE</span>
-        </div>
-
-        <div class="hero-title-container">
-          <span class="hero-kicker"><span class="kicker-line"></span> PORTFÓLIO / 2026</span>
-          <h1 class="hero-title">WESLEY</h1>
-          <h1 class="hero-title stroke">GABRIEL</h1>
-        </div>
-
-        <div class="hero-actions"><a class="hero-cta" href="#photos">EXPLORAR PORTFÓLIO <span aria-hidden="true">↗</span></a><a class="hero-ghost" href="#contact">ENTRAR EM CONTATO</a></div>
-        <div class="hero-bottom">
-          <p class="hero-sub">
-            Estudando programação intensamente todos os dias. Preparando o terreno para ingressar na faculdade e no mercado de tecnologia com foco e determinação.
-          </p>
-
-          <div class="hero-actions"><a class="action-primary" href="#projects">EXPLORAR PROJETOS <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a><a class="action-secondary" href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer">MEU GITHUB <i class="fa-brands fa-github" aria-hidden="true"></i></a></div>
-          <div class="mouse-indicator">
-            <div class="mouse-body">
-              <div class="mouse-wheel"></div>
-            </div>
-            <span class="scroll-label">DESCUBRA MEU TRABALHO</span>
-          </div>
-        </div>
-      </section>
-
-
-      <section id="projects" class="projects-section" aria-labelledby="projects-heading">
-        <div class="section-meta"><span class="meta-num">/01</span><h2 class="meta-title" id="projects-heading">PROJETOS EM DESTAQUE</h2></div>
-        <p class="projects-intro">Projetos práticos que desenvolvo para aprender, experimentar interfaces e resolver problemas reais.</p>
-        <div class="projects-grid">
-          <a class="project-card" href="https://github.com/WesleyGabryel/curriculo" target="_blank" rel="noopener noreferrer"><div class="project-card-top"><span>01 / APLICAÇÃO WEB</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></div><div class="project-art project-art-store"><span>PRONTO<br>DIGITAL<span class="project-art-dot">.</span></span></div><h3>Loja de produtos digitais</h3><p>Experiência de criação e compra de produtos digitais, com prévias e geração de documentos.</p><span class="project-tags">PYTHON · WEB · UX</span></a>
-          <a class="project-card" href="https://github.com/WesleyGabryel/portifolio" target="_blank" rel="noopener noreferrer"><div class="project-card-top"><span>02 / FRONT-END</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></div><div class="project-art project-art-portfolio"><span>WEB<br>EXPERIENCE<span class="project-art-dot">.</span></span></div><h3>Portfólio interativo</h3><p>Interface com identidade visual própria, animações, layout responsivo e experiências 3D.</p><span class="project-tags">HTML · CSS · JAVASCRIPT</span></a>
-          <a class="project-card" href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer"><div class="project-card-top"><span>03 / EXPLORAR</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></div><div class="project-art project-art-github"><i class="fa-brands fa-github" aria-hidden="true"></i></div><h3>Mais projetos no GitHub</h3><p>Repositórios, estudos e experimentos que mostram minha evolução como desenvolvedor.</p><span class="project-tags">CÓDIGO · EVOLUÇÃO · PRÁTICA</span></a>
-      <!-- Fotografias pessoais enviadas pelo proprietário -->
-      <section id="photos" class="photos-section" aria-labelledby="photos-title">
-        <div class="section-meta"><span class="meta-num">/01</span><h2 class="meta-title" id="photos-title">PRAZER, WESLEY</h2></div>
-        <div class="photos-layout">
-          <div class="photos-copy"><span class="photos-eyebrow">PESSOA POR TRÁS DO CÓDIGO</span><h2>Ideias que saem da tela e viram projetos.</h2><p>Gosto de transformar aprendizado em experiências digitais. Aqui você conhece um pouco de quem está construindo esses projetos.</p><a href="#cv" class="photos-link">CONHEÇA MINHA TRAJETÓRIA <span aria-hidden="true">↗</span></a></div>
-          <div class="photos-gallery"><figure class="photos-main"><img src="2.webp" alt="Retrato pessoal de Wesley" loading="eager" decoding="async"></figure><figure class="photos-secondary"><img src="3.webp" alt="Outra fotografia pessoal de Wesley" loading="lazy" decoding="async"></figure></div>
-        </div>
-      </section>
-
-      <!-- Currículo e Perfil Profissional -->
-      <section id="cv" class="cv-section">
-        <div class="section-meta">
-          <span class="meta-num">/02</span>
-          <h2 class="meta-title">PERFIL PROFISSIONAL & CURRÍCULO</h2>
-        </div>
-
-        <div class="cv-grid">
-          <div class="cv-block main-info">
-            <span class="badge">OBJETIVO</span>
-            <h3>Estágio / Junior em Desenvolvimento Web</h3>
-            <p>
-              Em ritmo acelerado de estudos diários em Front-End, focando em JavaScript moderno, lógica de programação, estrutura de dados e interfaces web interativas. Buscando a primeira oportunidade no mercado e o ingresso na faculdade de Ciência da Computação / Análise e Desenvolvimento de Sistemas.
-            </p>
-          </div>
-
-          <div class="cv-block side-info">
-            <div class="cv-item">
-              <h4>Foco Atual</h4>
-              <p>Desenvolvimento Web, Animações Interativas e Projetos Práticos.</p>
-            </div>
-            <div class="cv-item">
-              <h4>Dedicação</h4>
-              <p>Estudos diários focados em projetos reais e resolução de problemas.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Trajetória de Estudos (2 Meses Intensivos) -->
-      <section id="journey" class="journey-section">
-        <div class="section-meta">
-          <span class="meta-num">/03</span>
-          <h2 class="meta-title">EVOLUÇÃO DOS ESTUDOS</h2>
-        </div>
-
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="time-tag">MÊS 01</div>
-            <div class="time-content">
-              <h3>Fundamentos da Web</h3>
-              <p>Domínio das estruturas essenciais com HTML5 semântico e CSS3 moderno (Flexbox, CSS Grid, responsividade para telas e conceitos de UX/UI minimalista).</p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="time-tag">MÊS 02</div>
-            <div class="time-content">
-              <h3>Lógica e Programação Dinâmica</h3>
-              <p>Aprofundamento em JavaScript (ES6+), manipulação avançada de DOM, consumo de bibliotecas visuais (Three.js, GSAP) e noções de controle de versão com Git e GitHub.</p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="time-tag">PRÓXIMO PASSO</div>
-            <div class="time-content">
-              <h3>Faculdade & Mercado de Trabalho</h3>
-              <p>Ingresso no ensino superior na área de tecnologia e atuação prática em projetos de desenvolvimento Web em equipes de alto desempenho.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Habilidades e Competências -->
-      <section id="skills" class="skills-section">
-        <div class="section-meta">
-          <span class="meta-num">/04</span>
-          <h2 class="meta-title">CONHECIMENTOS TÉCNICOS</h2>
-        </div>
-
-        <div class="cards-grid">
-          
-          <div class="interactive-card">
-            <div class="card-content">
-              <span class="card-num">01</span>
-              <i class="fa-brands fa-js card-icon"></i>
-              <h3>JavaScript (ES6+)</h3>
-              <p>Manipulação do DOM, funções, arrays, objetos, métodos assíncronos e lógica de programação voltada para a criação de interações no navegador.</p>
-            </div>
-          </div>
-
-          <div class="interactive-card">
-            <div class="card-content">
-              <span class="card-num">02</span>
-              <i class="fa-brands fa-html5 card-icon"></i>
-              <h3>HTML5 & CSS3</h3>
-              <p>Criação de estruturas acessíveis, layouts responsivos, animações em CSS e estilização em dark mode com apelo visual moderno.</p>
-            </div>
-          </div>
-
-          <div class="interactive-card">
-            <div class="card-content">
-              <span class="card-num">03</span>
-              <i class="fa-brands fa-git-alt card-icon"></i>
-              <h3>Git & GitHub</h3>
-              <p>Gerenciamento de repositórios, commits organizados, controle de versões e publicação de projetos na nuvem.</p>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- Seção Sobre -->
-      <section class="about">
-        <div class="section-meta">
-          <span class="meta-num">/05</span>
-          <h2 class="meta-title">SOBRE O DESENVOLVEDOR</h2>
-        </div>
-
-        <div class="about-grid">
-          <p class="about-bio">
-            Estudante focado e autodidata. O objetivo principal é evoluir constantemente, dominar novas tecnologias e construir uma carreira sólida na área da tecnologia.
-          </p>
-
-          <div class="stack-columns">
-            <div class="stack-col">
-              <h4>SOFT SKILLS</h4>
-              <ul>
-                <li>Resolução de Problemas</li>
-                <li>Aprendizado Rápido</li>
-                <li>Dedicação Contínua</li>
-                <li>Foco em Resultados</li>
-              </ul>
-            </div>
-            <div class="stack-col">
-              <h4>METAS</h4>
-              <ul>
-                <li>Ingressar na Faculdade</li>
-                <li>Conseguir Oportunidade Júnior</li>
-                <li>Evoluir para Full-Stack</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Footer -->
-      <footer id="contact" class="footer">
-        <div class="footer-hero">
-          <span class="footer-tag">ENTRE EM CONTATO</span>
-          <a href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer" class="footer-huge-link">
-            <span>VER MEU GITHUB</span>
-            <i class="fa-solid fa-arrow-right"></i>
+  <main id="main">
+    <section class="hero wrap" id="inicio" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="availability"><span></span> Disponível para oportunidades</p>
+        <h1 id="hero-heading">Wesley<br><em>Gabriel.</em></h1>
+        <p class="hero-role">Desenvolvedor front-end em formação.</p>
+        <p class="hero-desc">Transformo aprendizado em projetos digitais, unindo programação, design e experiências web.</p>
+        <div class="actions"><a class="button primary" href="#projects">Explorar projetos <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="hero-media">
+        <div class="portrait-frame"><img src="3.webp" alt="Retrato pessoal de Wesley Gabriel" fetchpriority="high" decoding="async" class="portrait"></div>
+        <div class="portrait-caption"><span>Wesley Gabriel</span><span>Ariquemes, RO · Brasil</span></div>
+        <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
+        <span class="cross cross-top" aria-hidden="true">+</span><span class="cross cross-bottom" aria-hidden="true">+</span>
+      </div>
+      <a class="scroll-cue" href="#projects"><span class="scroll-icon" aria-hidden="true"><i></i></span> Role para explorar</a>
+    </section>
+    <div class="ticker" aria-label="Tecnologias: HTML, CSS, JavaScript, Git e GitHub"><div class="ticker-track" aria-hidden="true"><span>HTML5</span><b>✳</b><span>CSS3</span><b>✳</b><span>JavaScript</span><b>✳</b><span>Git &amp; GitHub</span><b>✳</b><span>Interface web</span><b>✳</b><span>HTML5</span><b>✳</b><span>CSS3</span><b>✳</b><span>JavaScript</span><b>✳</b><span>Git &amp; GitHub</span></div></div>
+    <section class="section wrap" id="projects" aria-labelledby="projects-heading">
+      <div class="section-head" data-reveal><div><p class="eyebrow">Trabalho selecionado</p><h2 id="projects-heading">Projetos que<br>viram <em>realidade.</em></h2></div><p>Experimentos e aplicações que desenvolvo para colocar meus conhecimentos em prática.</p></div>
+      <div class="project-grid">
+        <article class="project feature" data-reveal>
+          <a class="project-cover cover-study" href="https://github.com/WesleyGabryel/Estudos" target="_blank" rel="noopener noreferrer" aria-label="Abrir projeto Estudos no GitHub">
+            <div class="cover-label">ESTUDOS / PLATAFORMA WEB</div>
+            <div class="study-art" aria-hidden="true"><div class="study-top"><span></span><span></span><span></span></div><div class="study-inner"><div class="study-side"><b>ESTUDOS</b><i></i><i></i><i></i><i></i></div><div class="study-dashboard"><div class="dash-title">Seu próximo<br>objetivo<span>.</span></div><div class="dash-metrics"><i></i><i></i><i></i></div><div class="dash-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+            <span class="cover-arrow" aria-hidden="true">↗</span><span class="cover-note">Ilustração conceitual</span>
           </a>
-        </div>
-
-        <div class="footer-meta">
-          <div class="social-links">
-            <a href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer">GITHUB</a>
-            <a href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer">VER REPOSITÓRIOS</a>
-          </div>
-          <div class="copy">
-            <span>&copy; WESLEY GABRIEL</span>
-          </div>
-        </div>
-      </footer>
-
-    </div>
+          <div class="project-text"><div><h3>Estudos PRF</h3><p>Plataforma independente de preparação para concursos, com simulados e acompanhamento do progresso.</p></div><span class="tag">Aplicação web</span></div>
+        </article>
+        <article class="project" data-reveal>
+          <a class="project-cover cover-efomm" href="https://github.com/WesleyGabryel/EFOMM" target="_blank" rel="noopener noreferrer" aria-label="Abrir projeto EFOMM no GitHub">
+            <div class="cover-label">EFOMM / EDUCAÇÃO</div><div class="efomm-art" aria-hidden="true"><div class="compass"><span>N</span><i></i><b>✦</b></div><div><small>RUMO À</small><strong>EFOMM<span>.</span></strong><div class="efomm-rule"></div></div></div><span class="cover-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-text"><div><h3>Rumo à EFOMM</h3><p>Ambiente de aprendizagem voltado à preparação para o concurso da Marinha Mercante.</p></div><span class="tag">Educação</span></div>
+        </article>
+        <article class="project" data-reveal>
+          <a class="project-cover cover-web" href="https://github.com/WesleyGabryel/portifolio" target="_blank" rel="noopener noreferrer" aria-label="Abrir código do portfólio no GitHub"><div class="cover-label">PORTFÓLIO / FRONT-END</div><div class="web-art" aria-hidden="true"><span>W<span>G</span></span><small>DESIGN &amp; CODE</small></div><span class="cover-arrow" aria-hidden="true">↗</span></a>
+          <div class="project-text"><div><h3>Portfólio interativo</h3><p>Uma identidade web autoral com animações sincronizadas à rolagem e layout responsivo.</p></div><span class="tag">Front-end</span></div>
+        </article>
+        <article class="project feature" data-reveal>
+          <a class="project-cover cover-store" href="https://curriculo-production-cb41dda6.up.railway.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir loja de produtos digitais"><div class="cover-label">PRODUTOS DIGITAIS / APLICAÇÃO WEB</div><div class="store-art" aria-hidden="true"><div class="store-paper"><span>PRONTO<br>DIGITAL<span>.</span></span><i></i><i></i><i></i></div><div class="store-paper second"><strong>Seu documento.<br>Do seu jeito.</strong><i></i><i></i><i></i></div></div><span class="cover-arrow" aria-hidden="true">↗</span><span class="cover-note">Ilustração conceitual</span></a>
+          <div class="project-text"><div><h3>Loja de produtos digitais</h3><p>Criação de produtos digitais, prévias e geração de documentos.</p></div><span class="tag">Aplicação web</span></div>
+        </article>
+      </div>
+      <div class="more-projects" data-reveal><div><h3>Mais projetos e experimentos</h3><p>Conheça o código, os repositórios e minha evolução.</p></div><a class="button secondary" href="https://github.com/WesleyGabryel?tab=repositories" target="_blank" rel="noopener noreferrer">Ver repositórios <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="about-band" id="photos" aria-labelledby="about-heading">
+      <div class="wrap about-layout">
+        <figure class="about-photo" data-reveal><img src="2.webp" alt="Fotografia pessoal de Wesley" loading="lazy" decoding="async"><figcaption>Wesley Gabriel · Brasil</figcaption></figure>
+        <div class="about-copy" data-reveal><p class="eyebrow">Por trás do código</p><h2 id="about-heading">Aprender.<br>Criar.<br><em>Evoluir.</em></h2><p>Sou Wesley, estudante de programação e desenvolvedor em formação. Gosto de transformar ideias em experiências digitais, aprender novas tecnologias e evoluir a cada projeto.</p><p>Busco minha primeira oportunidade na área de desenvolvimento web e quero construir uma carreira sólida em tecnologia.</p><a class="text-link" href="#cv">Conheça meu objetivo profissional <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+    <section class="section wrap" id="skills" aria-labelledby="skills-heading">
+      <div class="section-head" data-reveal><div><p class="eyebrow">Tecnologias e competências</p><h2 id="skills-heading">O que eu<br><em>construo.</em></h2></div><p>Ferramentas que uso e aprofundo na prática, por meio de projetos próprios.</p></div>
+      <div class="skill-grid">
+        <article class="skill" data-reveal><div class="skill-symbol html-symbol" aria-hidden="true">&lt;/&gt;</div><h3>HTML &amp; CSS</h3><p>Estrutura semântica, responsividade, Grid, Flexbox e identidade visual.</p><div class="skill-tags"><span>HTML5</span><span>CSS3</span></div></article>
+        <article class="skill" data-reveal><div class="skill-symbol js-symbol" aria-hidden="true">JS</div><h3>JavaScript</h3><p>Lógica de programação, DOM, funções e interações no navegador.</p><div class="skill-tags"><span>ES6+</span><span>DOM</span></div></article>
+        <article class="skill" data-reveal><div class="skill-symbol git-symbol" aria-hidden="true">git</div><h3>Git &amp; GitHub</h3><p>Versionamento, organização de código e publicação de projetos.</p><div class="skill-tags"><span>Git</span><span>GitHub</span></div></article>
+      </div>
+    </section>
+    <section class="section wrap journey" id="journey" aria-labelledby="journey-heading">
+      <div class="journey-intro" data-reveal><p class="eyebrow">Trajetória</p><h2 id="journey-heading">Sempre em<br><em>movimento.</em></h2><p>Um percurso de aprendizado contínuo, do código à carreira.</p></div>
+      <ol class="timeline">
+        <li data-reveal><span class="timeline-stage">Fundamentos</span><h3>Primeiros passos na web</h3><p>HTML semântico, CSS moderno e layouts responsivos.</p></li>
+        <li data-reveal><span class="timeline-stage">Prática</span><h3>Programação e interatividade</h3><p>JavaScript, lógica, controle de versão e experiências de interface.</p></li>
+        <li data-reveal><span class="timeline-stage">Próximo objetivo</span><h3>Faculdade e mercado</h3><p>Avançar na formação em tecnologia e colaborar em projetos profissionais.</p></li>
+      </ol>
+      <div id="cv" class="career" data-reveal><div><p class="eyebrow">Objetivo profissional</p><h3>Estágio ou vaga júnior em desenvolvimento web.</h3></div><a class="button primary" href="#contact">Vamos conversar <span aria-hidden="true">↗</span></a></div>
+    </section>
   </main>
-
-  <script src="script.js"></script>
+  <footer id="contact" class="footer"><div class="wrap footer-inner"><p class="eyebrow">Contato profissional</p><h2 data-reveal>Vamos<br>construir <em>algo?</em></h2><p>Conheça meus projetos e entre em contato pelo meu perfil no GitHub.</p><a class="footer-link" href="https://github.com/WesleyGabryel" target="_blank" rel="noopener noreferrer">WesleyGabryel <span aria-hidden="true">↗</span></a><div class="footer-bottom"><span>© Wesley Gabriel</span><a href="#inicio">Voltar ao início ↑</a></div></div></footer>
 </body>
 </html>

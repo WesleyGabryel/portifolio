@@ -1,34 +1,31 @@
-<p align="center"><img src="./docs/banner.svg" width="100%" alt="Wesley Gabriel · Portfólio — Portfólio interativo de um desenvolvedor front-end em formação, criado para apresentar projetos e experimentar animação web."></p>
-
 # Wesley Gabriel · Portfólio
 
-Portfólio interativo de um desenvolvedor front-end em formação, criado para apresentar projetos e experimentar animação web.
+Portfólio pessoal de um desenvolvedor front-end em formação, com projetos, trajetória profissional e tecnologias.
 
 [![Verificações](https://github.com/WesleyGabryel/portifolio/actions/workflows/checks.yml/badge.svg)](https://github.com/WesleyGabryel/portifolio/actions/workflows/checks.yml)
 
-**Tecnologias:** HTML5, CSS3, JavaScript, Three.js, GSAP, Lenis
-
-## Começar
-
-Na raiz, execute:
+## Executar
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Abra [http://localhost:8080](http://localhost:8080). Para testar recursos que precisam de HTTPS, use a publicação HTTPS ou localhost.
+Abra http://localhost:8080.
 
-## O que explorar
+## Design e movimento
 
-- Fundo visual com WebGL e Three.js.
-- Transições e scroll suave com GSAP, ScrollTrigger e Lenis.
-- Microinterações, tipografia e layout responsivo.
-- Bibliotecas carregadas por CDN precisam de internet.
-
-[Meu perfil completo no GitHub](https://github.com/WesleyGabryel).
+- HTML semântico, CSS Grid/Flexbox responsivo, JavaScript nativo.
+- Paleta grafite, verde-lima e tons neutros; fotografias pessoais já presentes no repositório.
+- Barra de progresso, profundidade visual e revelação de elementos sincronizadas com a posição de rolagem. Os efeitos funcionam com roda do mouse, toque e teclado.
+- Sem WebGL contínuo, temporizadores de animação, efeitos de clique ou rastreamento do ponteiro. Sem dependências de CDN.
+- Respeita a preferência do sistema por movimento reduzido; o conteúdo permanece utilizável sem JavaScript.
+- As imagens conceituais dos projetos são ilustrações, não capturas de tela.
 
 ## Qualidade
 
-O workflow de [verificações](https://github.com/WesleyGabryel/portifolio/actions/workflows/checks.yml) acompanha mudanças no repositório. As verificações automatizadas não equivalem a testes completos de uso.
+Execute `python3 tools/verify_project.py` para checar as referências locais e a sintaxe JavaScript. As verificações também rodam no GitHub Actions.
 
-[Inspecionar o código e histórico](https://github.com/WesleyGabryel/portifolio/commits/main) · [Relatar um problema](https://github.com/WesleyGabryel/portifolio/issues)
+## Links
+
+- [Perfil no GitHub](https://github.com/WesleyGabryel)
+- [Portfólio publicado](https://portifolio-roan-xi-60.vercel.app)
